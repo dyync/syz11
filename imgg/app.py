@@ -2,7 +2,7 @@ import uvicorn
 import redis.asyncio as redis
 import time
 from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from datetime import datetime
 import os
 from diffusers import StableDiffusionPipeline
@@ -78,6 +78,19 @@ app = FastAPI()
 @app.get("/")
 async def root():
     return 'Hello from image generation server!'
+
+@app.get("/images/{image_name}")
+async def get_image(image_name: str):
+    """
+    Serve generated PNG images.
+    Example: /images/generated_image.png
+    """
+    image_path = f"./{image_name}"
+    if not os.path.exists(image_path):
+        raise HTTPException(status_code=404, detail="Image not found")
+    if not image_name.lower().endswith('.png'):
+        raise HTTPException(status_code=400, detail="Only PNG files are supported")
+    return FileResponse(image_path, media_type="image/png")
 
 @app.post("/generate")
 async def generate(request: Request):
