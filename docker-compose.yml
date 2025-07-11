@@ -59,6 +59,30 @@ services:
       - redis
     restart: unless-stopped
   
+  imgg:
+    build:
+      context: ./imgg
+    ports:
+      - "1374:1374"
+    networks:
+      - sys_net
+    container_name: container_imgg
+    environment:
+      - IMGG_IP=0.0.0.0
+      - IMGG_PORT=1374
+      - REDIS_PORT=6379
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./imgg:/usr/src/app
+      - ./utils:/usr/src/app/utils    
+      - ../logs:/usr/src/app/logs
+      - /models:/models
+      - /tmp:/tmp
+    runtime: nvidia
+    depends_on:
+      - redis
+    restart: unless-stopped
+  
   vllm:
     build:
       context: ./vllm

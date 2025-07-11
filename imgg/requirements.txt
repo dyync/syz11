@@ -1,0 +1,8 @@
+fastapi==0.95.2
+uvicorn==0.22.0
+redis==4.5.5
+torch==2.0.1
+diffusers==0.19.3
+transformers==4.31.0
+accelerate==0.21.0
+safetensors==0.3.1
