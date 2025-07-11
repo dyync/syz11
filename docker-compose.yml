@@ -82,6 +82,30 @@ services:
     depends_on:
       - redis
     restart: unless-stopped
+    
+  imgg:
+    build:
+      context: ./tts
+    ports:
+      - "1375:1375"
+    networks:
+      - sys_net
+    container_name: container_tts
+    environment:
+      - TTS_IP=0.0.0.0
+      - TTS_PORT=1375
+      - REDIS_PORT=6379
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./tts:/usr/src/app
+      - ./utils:/usr/src/app/utils    
+      - ../logs:/usr/src/app/logs
+      - /models:/models
+      - /tmp:/tmp
+    runtime: nvidia
+    depends_on:
+      - redis
+    restart: unless-stopped
   
   vllm:
     build:
